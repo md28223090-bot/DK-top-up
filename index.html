@@ -48,3 +48,12 @@ alert('Order request created. Player ID: '+uid+' | Package: '+pkg+' | Phone: '+p
   <p>Send Money করে Transaction ID দাও।</p>
   <input type="text" id="trxid" placeholder="Transaction ID">
 </div>
+const trxid = document.getElementById('trxid').value;
+
+const message = `New DK TOP UP Order
+UID: ${uid}
+Diamond: ${pkg}
+Phone: ${phone}
+Transaction ID: ${trxid}`;
+
+window.open('https://wa.me/8801869398558?text=' + encodeURIComponent(message));
