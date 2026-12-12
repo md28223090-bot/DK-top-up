@@ -6,19 +6,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DK TOP UP</title>
 <style>
-body{margin:0;background:#101010;color:white;font-family:Arial;text-align:center}
-header{background:#e60026;padding:22px;font-size:27px;font-weight:bold}
-.card{background:#202020;margin:20px;padding:20px;border-radius:15px}
-input,select,button{width:90%;padding:13px;margin:9px;border:0;border-radius:8px}
-button{background:#e60026;color:white;font-weight:bold;font-size:17px}
-.price{display:block;background:#333;padding:12px;margin:8px;border-radius:8px}
+body{
+margin:0;
+background:#101010;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+header{
+background:#e60026;
+padding:22px;
+font-size:27px;
+font-weight:bold;
+}
+.card{
+background:#202020;
+margin:20px;
+padding:20px;
+border-radius:15px;
+}
+input,select,button{
+width:90%;
+padding:13px;
+margin:9px;
+border:0;
+border-radius:8px;
+box-sizing:border-box;
+}
+button{
+background:#e60026;
+color:white;
+font-weight:bold;
+font-size:17px;
+}
 </style>
 </head>
 <body>
+
 <header>🔥 DK TOP UP 🔥</header>
+
 <div class="card">
 <h2>Free Fire Diamond Top Up</h2>
+
 <input id="uid" placeholder="Enter Free Fire Player ID">
+
 <select id="package">
 <option value="80 Diamonds">80 Diamonds</option>
 <option value="160 Diamonds">160 Diamonds</option>
@@ -26,18 +57,24 @@ button{background:#e60026;color:white;font-weight:bold;font-size:17px}
 <option value="400 Diamonds">400 Diamonds</option>
 <option value="800 Diamonds">800 Diamonds</option>
 </select>
+
 <input id="phone" placeholder="Your Phone Number">
+
 <h3>Nagad Personal Payment</h3>
 <p>Payment will be confirmed manually.</p>
+<p>Send Money Number: 01869398558</p>
+
+<input id="trxid" placeholder="Transaction ID">
+
 <button onclick="order()">Place Order</button>
 </div>
-<script>
 
+<script>
 function order(){
-let uid=document.getElementById('uid').value;
+let uid=document.getElementById('uid').value.trim();
 let pkg=document.getElementById('package').value;
-let phone=document.getElementById('phone').value;
-let trxid=document.getElementById('trxid').value;
+let phone=document.getElementById('phone').value.trim();
+let trxid=document.getElementById('trxid').value.trim();
 
 if(!uid || !phone || !trxid){
 alert('Please fill all fields');
@@ -50,23 +87,11 @@ Diamond: ${pkg}
 Phone: ${phone}
 Transaction ID: ${trxid}`;
 
-window.location.href = 'https://wa.me/8801869398558?text=' + encodeURIComponent(message);
+window.location.href =
+'https://wa.me/8801869398558?text=' +
+encodeURIComponent(message);
 }
+</script>
 
 </body>
 </html>
-<div class="payment">
-  <h3>Nagad Payment</h3>
-  <p>Personal Nagad: 01869398558</p>
-  <p>Send Money করে Transaction ID দাও।</p>
-  <input type="text" id="trxid" placeholder="Transaction ID">
-</div>
-const trxid = document.getElementById('trxid').value;
-
-const message = `New DK TOP UP Order
-UID: ${uid}
-Diamond: ${pkg}
-Phone: ${phone}
-Transaction ID: ${trxid}`;
-
-window.open('https://wa.me/8801869398558?text=' + encodeURIComponent(message));
