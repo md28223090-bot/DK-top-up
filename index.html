@@ -6,39 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DK TOP UP</title>
 <style>
-body{
-margin:0;
-background:#101010;
-color:white;
-font-family:Arial;
-text-align:center;
-}
-header{
-background:#e60026;
-padding:22px;
-font-size:27px;
-font-weight:bold;
-}
-.card{
-background:#202020;
-margin:20px;
-padding:20px;
-border-radius:15px;
-}
-input,select,button{
-width:90%;
-padding:13px;
-margin:9px;
-border:0;
-border-radius:8px;
-box-sizing:border-box;
-}
-button{
-background:#e60026;
-color:white;
-font-weight:bold;
-font-size:17px;
-}
+body{margin:0;background:#101010;color:white;font-family:Arial;text-align:center}
+header{background:#e60026;padding:22px;font-size:27px;font-weight:bold}
+.card{background:#202020;margin:20px;padding:20px;border-radius:15px}
+input,select,button{width:90%;padding:13px;margin:9px;border:0;border-radius:8px;box-sizing:border-box}
+button{background:#e60026;color:white;font-weight:bold;font-size:17px}
+h3{color:#ffcc00}
+.note{color:#ccc;font-size:13px}
 </style>
 </head>
 <body>
@@ -50,19 +24,35 @@ font-size:17px;
 
 <input id="uid" placeholder="Enter Free Fire Player ID">
 
+<h3>💎 Diamond Package</h3>
 <select id="package">
-<option value="80 Diamonds">80 Diamonds</option>
-<option value="160 Diamonds">160 Diamonds</option>
-<option value="240 Diamonds">240 Diamonds</option>
-<option value="400 Diamonds">400 Diamonds</option>
-<option value="800 Diamonds">800 Diamonds</option>
+<option value="25 Diamonds - ৳22">25 Diamonds — ৳22</option>
+<option value="50 Diamonds - ৳33">50 Diamonds — ৳33</option>
+<option value="115 Diamonds - ৳80">115 Diamonds — ৳80</option>
+<option value="240 Diamonds - ৳158">240 Diamonds — ৳158</option>
+<option value="355 Diamonds - ৳225">355 Diamonds — ৳225</option>
+<option value="505 Diamonds - ৳340">505 Diamonds — ৳340</option>
+<option value="610 Diamonds - ৳390">610 Diamonds — ৳390</option>
+<option value="850 Diamonds - ৳550">850 Diamonds — ৳550</option>
+<option value="1090 Diamonds - ৳699">1090 Diamonds — ৳699</option>
+<option value="1240 Diamonds - ৳790">1240 Diamonds — ৳790</option>
+<option value="1850 Diamonds - ৳1170">1850 Diamonds — ৳1170</option>
+<option value="2530 Diamonds - ৳1520">2530 Diamonds — ৳1520</option>
+</select>
+
+<h3>⭐ Membership Package</h3>
+<select id="membership">
+<option value="None">No Membership</option>
+<option value="Weekly Lite - ৳40">Weekly Lite — ৳40</option>
+<option value="Weekly - ৳158">Weekly — ৳158</option>
+<option value="Monthly - ৳790">Monthly — ৳790</option>
 </select>
 
 <input id="phone" placeholder="Your Phone Number">
 
-<h3>Nagad Personal Payment</h3>
-<p>Payment will be confirmed manually.</p>
+<h3>💳 Nagad Personal Payment</h3>
 <p>Send Money Number: 01869398558</p>
+<p class="note">Payment confirmation is manual.</p>
 
 <input id="trxid" placeholder="Transaction ID">
 
@@ -73,6 +63,7 @@ font-size:17px;
 function order(){
 let uid=document.getElementById('uid').value.trim();
 let pkg=document.getElementById('package').value;
+let membership=document.getElementById('membership').value;
 let phone=document.getElementById('phone').value.trim();
 let trxid=document.getElementById('trxid').value.trim();
 
@@ -81,15 +72,14 @@ alert('Please fill all fields');
 return;
 }
 
-let message = `New DK TOP UP Order
+let message=`New DK TOP UP Order
 UID: ${uid}
 Diamond: ${pkg}
+Membership: ${membership}
 Phone: ${phone}
 Transaction ID: ${trxid}`;
 
-window.location.href =
-'https://wa.me/8801869398558?text=' +
-encodeURIComponent(message);
+window.location.href='https://wa.me/8801869398558?text='+encodeURIComponent(message);
 }
 </script>
 
